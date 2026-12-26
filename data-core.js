@@ -1,0 +1,183 @@
+// 欧洲历代全史 · 骨架数据
+// GROUPS：历史阶段（颜色用于大事、总览）
+// LINES：国别线（时间轴的一列，颜色用于政权、君主）
+// POL：政权/时期。s/e 为公元纪年（负数为公元前），e 为 null 表示延续至今；approx=1 表示年代为约数；period=1 表示文化或时期名称（不是单一国家）
+window.GROUPS = [
+  {id:'pre',   n:'史前与早期文明', s:-7000, e:-800,  c:'#8c6a2f'},
+  {id:'greece',n:'古希腊',         s:-800,  e:-146,  c:'#2b5d9c'},
+  {id:'rome',  n:'古罗马',         s:-753,  e:476,   c:'#b8281f'},
+  {id:'mid',   n:'中世纪',         s:476,   e:1453,  c:'#2f6f6a'},
+  {id:'ren',   n:'文艺复兴与宗教改革', s:1453, e:1648, c:'#b7791f'},
+  {id:'early', n:'近代早期',       s:1648,  e:1789,  c:'#6b4c9a'},
+  {id:'rev',   n:'革命时代',       s:1789,  e:1815,  c:'#c2410c'},
+  {id:'c19',   n:'十九世纪',       s:1815,  e:1914,  c:'#4d7c0f'},
+  {id:'ww',    n:'世界大战',       s:1914,  e:1945,  c:'#44403c'},
+  {id:'cold',  n:'冷战',           s:1945,  e:1991,  c:'#0e7490'},
+  {id:'eu',    n:'欧盟与当代',     s:1991,  e:null,  c:'#1d4ed8'}
+];
+
+window.LINES = [
+  {id:'pre', n:'早期文明与诸部族', c:'#8c6a2f'},
+  {id:'grk', n:'希腊',             c:'#2b5d9c'},
+  {id:'rom', n:'罗马—拜占庭',      c:'#b8281f'},
+  {id:'ita', n:'意大利',           c:'#15803d'},
+  {id:'fra', n:'法国',             c:'#1e40af'},
+  {id:'deu', n:'德意志',           c:'#3f3f46'},
+  {id:'aut', n:'奥地利与瑞士',     c:'#a16207'},
+  {id:'gbr', n:'英国与爱尔兰',     c:'#9f1239'},
+  {id:'esp', n:'西班牙',           c:'#c2410c'},
+  {id:'por', n:'葡萄牙',           c:'#047857'},
+  {id:'low', n:'低地国家',         c:'#ea580c'},
+  {id:'nor', n:'北欧',             c:'#0369a1'},
+  {id:'pol', n:'波兰—立陶宛',      c:'#be123c'},
+  {id:'rus', n:'俄罗斯',           c:'#7c2d12'},
+  {id:'ott', n:'奥斯曼—土耳其',    c:'#0f766e'},
+  {id:'east',n:'中东欧与巴尔干',   c:'#6d28d9'},
+  {id:'eu',  n:'欧洲联合',         c:'#1d4ed8'}
+];
+
+// [id, 简称, line, s, e, approx, period, 英文名]
+window.POL0 = [
+ ['neo','新石器时代','pre',-7000,-2200,1,1,'Neolithic Europe'],
+ ['bronze','青铜时代','pre',-2200,-800,1,1,'Bronze Age Europe'],
+ ['celt','凯尔特人','pre',-800,-50,1,1,'Celts'],
+ ['etr','伊特鲁里亚','pre',-900,-264,1,1,'Etruscan civilization'],
+ ['carth','迦太基','pre',-814,-146,1,0,'Carthage'],
+ ['migr','民族大迁徙','pre',376,568,0,1,'Migration Period'],
+
+ ['minoan','米诺斯文明','grk',-2700,-1450,1,1,'Minoan civilization'],
+ ['myc','迈锡尼文明','grk',-1600,-1100,1,1,'Mycenaean Greece'],
+ ['dark','希腊黑暗时代','grk',-1100,-800,1,1,'Greek Dark Ages'],
+ ['athens','雅典','grk',-683,-86,1,0,'Classical Athens'],
+ ['sparta','斯巴达','grk',-900,-192,1,0,'Sparta'],
+ ['maced','马其顿王国','grk',-808,-168,1,0,'Macedonia (ancient kingdom)'],
+ ['hell','希腊化时代','grk',-323,-31,0,1,'Hellenistic period'],
+ ['greece','现代希腊','grk',1830,null,0,0,'Greece'],
+
+ ['romk','罗马王政时代','rom',-753,-509,1,0,'Roman Kingdom'],
+ ['romr','罗马共和国','rom',-509,-27,0,0,'Roman Republic'],
+ ['rome','罗马帝国','rom',-27,395,0,0,'Roman Empire'],
+ ['wrom','西罗马帝国','rom',395,476,0,0,'Western Roman Empire'],
+ ['byz','拜占庭帝国','rom',395,1453,0,0,'Byzantine Empire'],
+
+ ['ostro','东哥特王国','ita',493,553,0,0,'Ostrogothic Kingdom'],
+ ['lomb','伦巴第王国','ita',568,774,0,0,'Kingdom of the Lombards'],
+ ['papal','教皇国','ita',756,1870,0,0,'Papal States'],
+ ['vatican','梵蒂冈','ita',1929,null,0,0,'Vatican City'],
+ ['venice','威尼斯共和国','ita',697,1797,1,0,'Republic of Venice'],
+ ['florence','佛罗伦萨与托斯卡纳','ita',1115,1859,0,0,'Republic of Florence'],
+ ['naples','西西里与那不勒斯','ita',1130,1861,0,0,'Kingdom of the Two Sicilies'],
+ ['savoy','萨伏依与撒丁','ita',1416,1861,0,0,'Kingdom of Sardinia'],
+ ['italy','意大利王国','ita',1861,1946,0,0,'Kingdom of Italy'],
+ ['itarep','意大利共和国','ita',1946,null,0,0,'Italy'],
+
+ ['frankm','墨洛温法兰克','fra',481,751,0,0,'Merovingian dynasty'],
+ ['frankc','加洛林帝国','fra',751,888,0,0,'Carolingian Empire'],
+ ['wfrank','西法兰克','fra',843,987,0,0,'West Francia'],
+ ['capet','卡佩王朝','fra',987,1328,0,0,'Capetian dynasty'],
+ ['valois','瓦卢瓦王朝','fra',1328,1589,0,0,'House of Valois'],
+ ['bourbon','波旁王朝','fra',1589,1792,0,0,'Kingdom of France'],
+ ['fr1','第一共和国','fra',1792,1804,0,0,'French First Republic'],
+ ['fremp1','第一帝国','fra',1804,1815,0,0,'First French Empire'],
+ ['restor','波旁复辟','fra',1815,1830,0,0,'Bourbon Restoration in France'],
+ ['july','七月王朝','fra',1830,1848,0,0,'July Monarchy'],
+ ['fr2','第二共和国','fra',1848,1852,0,0,'French Second Republic'],
+ ['fremp2','第二帝国','fra',1852,1870,0,0,'Second French Empire'],
+ ['fr3','第三共和国','fra',1870,1940,0,0,'French Third Republic'],
+ ['vichy','维希法国','fra',1940,1944,0,0,'Vichy France'],
+ ['fr4','第四共和国','fra',1946,1958,0,0,'French Fourth Republic'],
+ ['fr5','第五共和国','fra',1958,null,0,0,'French Fifth Republic'],
+
+ ['efrank','东法兰克','deu',843,962,0,0,'East Francia'],
+ ['hre','神圣罗马帝国','deu',962,1806,0,0,'Holy Roman Empire'],
+ ['gconf','德意志邦联','deu',1815,1866,0,1,'German Confederation'],
+ ['prussia','普鲁士王国','deu',1701,1918,0,0,'Kingdom of Prussia'],
+ ['dreich','德意志帝国','deu',1871,1918,0,0,'German Empire'],
+ ['weimar','魏玛共和国','deu',1918,1933,0,0,'Weimar Republic'],
+ ['nazi','纳粹德国','deu',1933,1945,0,0,'Nazi Germany'],
+ ['allied','盟军占领','deu',1945,1949,0,1,'Allied-occupied Germany'],
+ ['frg','联邦德国','deu',1949,null,0,0,'Germany'],
+ ['gdr','民主德国','deu',1949,1990,0,0,'East Germany'],
+
+ ['austria','奥地利（巴本堡与哈布斯堡）','aut',976,1804,0,0,'Archduchy of Austria'],
+ ['austemp','奥地利帝国','aut',1804,1867,0,0,'Austrian Empire'],
+ ['auhu','奥匈帝国','aut',1867,1918,0,0,'Austria-Hungary'],
+ ['aut1','奥地利第一共和国','aut',1918,1938,0,0,'First Austrian Republic'],
+ ['aut2','奥地利第二共和国','aut',1945,null,0,0,'Austria'],
+ ['swiss','瑞士联邦','aut',1291,null,0,0,'Switzerland'],
+
+ ['anglo','盎格鲁-撒克逊诸国','gbr',500,927,1,0,'Heptarchy'],
+ ['scot','苏格兰王国','gbr',843,1707,1,0,'Kingdom of Scotland'],
+ ['england','英格兰王国','gbr',927,1707,0,0,'Kingdom of England'],
+ ['gb','大不列颠王国','gbr',1707,1800,0,0,'Kingdom of Great Britain'],
+ ['uk','联合王国','gbr',1801,null,0,0,'United Kingdom'],
+ ['ireland','爱尔兰','gbr',1922,null,0,0,'Republic of Ireland'],
+
+ ['visig','西哥特王国','esp',418,711,0,0,'Visigothic Kingdom'],
+ ['andalus','安达卢斯','esp',756,1031,0,0,'Caliphate of Córdoba'],
+ ['granada','格拉纳达王国','esp',1232,1492,0,0,'Emirate of Granada'],
+ ['castile','阿斯图里亚斯—莱昂—卡斯蒂利亚','esp',718,1479,0,0,'Crown of Castile'],
+ ['aragon','阿拉贡王国','esp',1035,1479,0,0,'Crown of Aragon'],
+ ['spainh','西班牙（哈布斯堡）','esp',1479,1700,0,0,'Habsburg Spain'],
+ ['spainb','西班牙（波旁）','esp',1700,1931,0,0,'Bourbon Spain'],
+ ['esp2','第二共和国','esp',1931,1939,0,0,'Second Spanish Republic'],
+ ['franco','佛朗哥时期','esp',1939,1975,0,0,'Francoist Spain'],
+ ['espnow','当代西班牙','esp',1975,null,0,0,'Spain'],
+
+ ['portk','葡萄牙王国','por',1139,1910,0,0,'Kingdom of Portugal'],
+ ['port1','第一共和国','por',1910,1926,0,0,'First Portuguese Republic'],
+ ['estado','新国家','por',1926,1974,0,0,'Estado Novo (Portugal)'],
+ ['port3','当代葡萄牙','por',1974,null,0,0,'Portugal'],
+
+ ['burg','勃艮第公国','low',1363,1482,0,0,'Burgundian State'],
+ ['habnl','哈布斯堡尼德兰','low',1482,1795,0,0,'Habsburg Netherlands'],
+ ['dutch','荷兰共和国','low',1581,1795,0,0,'Dutch Republic'],
+ ['nl','荷兰王国','low',1815,null,0,0,'Netherlands'],
+ ['belgium','比利时王国','low',1830,null,0,0,'Belgium'],
+
+ ['viking','维京时代','nor',793,1066,0,1,'Viking Age'],
+ ['den','丹麦王国','nor',936,null,1,0,'Denmark'],
+ ['swe','瑞典王国','nor',970,null,1,0,'Sweden'],
+ ['norw','挪威王国（中世纪）','nor',872,1397,1,0,'Kingdom of Norway (872–1397)'],
+ ['kalmar','卡尔马联合','nor',1397,1523,0,0,'Kalmar Union'],
+ ['norw2','挪威王国（独立后）','nor',1905,null,0,0,'Norway'],
+ ['finland','芬兰','nor',1917,null,0,0,'Finland'],
+
+ ['polk','波兰王国','pol',966,1569,0,0,'Kingdom of Poland'],
+ ['lith','立陶宛大公国','pol',1236,1569,1,0,'Grand Duchy of Lithuania'],
+ ['plc','波兰-立陶宛联邦','pol',1569,1795,0,0,'Polish–Lithuanian Commonwealth'],
+ ['pol2','波兰第二共和国','pol',1918,1939,0,0,'Second Polish Republic'],
+ ['prl','波兰人民共和国','pol',1947,1989,0,0,'Polish People\'s Republic'],
+ ['pol3','波兰第三共和国','pol',1989,null,0,0,'Poland'],
+
+ ['kiev','基辅罗斯','rus',882,1240,0,0,'Kievan Rus\''],
+ ['nov','诺夫哥罗德共和国','rus',1136,1478,0,0,'Novgorod Republic'],
+ ['golden','金帐汗国','rus',1242,1502,0,0,'Golden Horde'],
+ ['moscow','莫斯科大公国','rus',1263,1547,0,0,'Grand Duchy of Moscow'],
+ ['tsardom','俄罗斯沙皇国','rus',1547,1721,0,0,'Tsardom of Russia'],
+ ['rusemp','俄罗斯帝国','rus',1721,1917,0,0,'Russian Empire'],
+ ['ussr','苏俄与苏联','rus',1917,1991,0,0,'Soviet Union'],
+ ['rf','俄罗斯联邦','rus',1991,null,0,0,'Russia'],
+
+ ['seljuk','罗姆苏丹国','ott',1077,1308,0,0,'Sultanate of Rum'],
+ ['ottoman','奥斯曼帝国','ott',1299,1922,0,0,'Ottoman Empire'],
+ ['turkey','土耳其共和国','ott',1923,null,0,0,'Turkey'],
+
+ ['bulg1','保加利亚第一帝国','east',681,1018,0,0,'First Bulgarian Empire'],
+ ['moravia','大摩拉维亚','east',833,907,1,0,'Great Moravia'],
+ ['hung','匈牙利王国','east',1000,1918,0,0,'Kingdom of Hungary'],
+ ['bulg2','保加利亚第二帝国','east',1185,1396,0,0,'Second Bulgarian Empire'],
+ ['bohem','波希米亚王国','east',1198,1918,0,0,'Kingdom of Bohemia'],
+ ['serb','中世纪塞尔维亚','east',1217,1459,0,0,'Serbian Empire'],
+ ['romania','罗马尼亚','east',1859,null,0,0,'Romania'],
+ ['hung2','现代匈牙利','east',1918,null,0,0,'Hungary'],
+ ['czsk','捷克斯洛伐克','east',1918,1992,0,0,'Czechoslovakia'],
+ ['yugo','南斯拉夫','east',1918,1992,0,0,'Yugoslavia'],
+ ['ukr','乌克兰','east',1991,null,0,0,'Ukraine'],
+
+ ['ec','欧洲共同体','eu',1952,1993,0,0,'European Communities'],
+ ['eu','欧洲联盟','eu',1993,null,0,0,'European Union']
+];
+
+// 地图快照：年份 → 文件（historical-basemaps 数据，已裁剪到欧洲并简化）
+window.MAPS = [-1500,-500,-323,-200,-1,100,200,400,500,600,800,1000,1100,1200,1300,1400,1492,1530,1600,1650,1715,1783,1815,1880,1914,1920,1938,1945,1960,2010];
